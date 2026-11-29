@@ -143,6 +143,7 @@ at external or operator-managed Postgres.
 | `NEAR_DUP_CANDIDATES` | `5` | How many nearest existing memories are checked for a near-duplicate on write. |
 | `OVERLAP_SCAN_LIMIT` | `2000` | How many recent memories the overlap report scans. |
 | `MEMORY_USAGE_SCORE_WEIGHT` | `0.05` | Extra weight for memories that are recalled often. |
+| `MEMORY_NUDGE_CAPTURE_MINUTES` | `20` | Minutes of MCP activity without a write before a tool result carries a short capture nudge. `0` turns nudges off. |
 | `SEARCH_USAGE_DECAY_WEIGHT` | `0.15` | How much unused memories are down-ranked when they have not been recalled recently (0 to 1; `0` turns decay off). |
 | `SEARCH_USAGE_DECAY_HALF_LIFE_DAYS` | `30` | Half-life for that usage-decay factor, measured from `last_recalled_at` (or `updated_at` when never recalled). |
 

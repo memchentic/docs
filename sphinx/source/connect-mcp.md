@@ -109,8 +109,10 @@ For a static key, add the Authorization header as above.
 **Claude Code** — add Memchentic to project or user MCP config with the same
 URL; Authorize when available, otherwise the Bearer header.
 
-**GitHub Copilot / Codex** — register the same URL and credentials in that
-product’s MCP settings.
+**Other MCP clients** — register the same URL and credentials in that
+product’s MCP settings. The server sends the memory loop in its MCP
+instructions, so the core behavior works there too; the plugin (rules and
+hooks) supports Cursor and Claude Code only.
 
 If the host uses a different config key (for example `servers` instead of
 `mcpServers`), keep the URL and auth values the same.
