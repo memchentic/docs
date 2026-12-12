@@ -35,6 +35,30 @@ claude plugin install memchentic@memchentic
 Claude Code injects the same loop through the plugin session-start hook after
 install. No manual skill load.
 
+## OpenCode
+
+OpenCode has no marketplace catalog format, so install the plugin package
+from the git subdirectory (tested on OpenCode 2.5.1; the V1 twin targets
+1.18.29 or newer on a best-effort basis):
+
+```shell
+opencode plugin add 'github:memchentic/memchentic#main::path:marketplace/plugins/memchentic'
+```
+
+or in `opencode.json(c)` (V2; on V1 the same entry under the `plugin` key):
+
+```jsonc
+{ "plugins": ["github:memchentic/memchentic#main::path:marketplace/plugins/memchentic"] }
+```
+
+OpenCode injects the same loop inside the session: the full text on the
+first model request, a short reminder on later prompts, and mid-turn nudges
+after long stretches without a recall or a save. The end-of-turn check is a
+one-shot follow-up message, a best-effort approximation of the Claude Code
+and Cursor stop hooks. Then connect Memchentic separately ({doc}`connect-mcp`)
+— the plugin alone does nothing without it, and stays silent while no
+Memchentic server is connected.
+
 ## GitHub Copilot CLI
 
 ```shell
